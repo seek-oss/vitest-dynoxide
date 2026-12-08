@@ -37,7 +37,7 @@ describe('clearTables', () => {
       ],
       [
         {
-          input: tables[0]?.Table,
+          input: { BillingMode: 'PAY_PER_REQUEST', ...tables[0]?.Table },
           type: 'create',
         },
       ],

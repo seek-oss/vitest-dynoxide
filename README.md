@@ -157,7 +157,7 @@ const client = new DynamoDBClient();
 ```
 
 The setup file configures the AWS SDK through
-`AWS_ENDPOINT_URL_DYNAMODB`, `AWS_REGION`, and local credentials.
+`AWS_ENDPOINT_URL_DYNAMODB`, `AWS_ENDPOINT_URL_DYNAMODB_STREAMS`, `AWS_REGION`, and local credentials.
 It also exposes `DYNAMODB_ENDPOINT` for code that needs the URL directly.
 
 Do not pass `endpoint` to the client in tests.
@@ -261,11 +261,11 @@ and writes the file to your project root.
 If the file already exists, it is reused without making AWS calls.
 
 The setup file then runs once per test file.
-It picks a random port,
-spawns `dynoxide --schema vitest-dynoxide.schemas.json` on it,
-waits until the instance accepts connections,
-and exposes its IPv4 endpoint through the AWS SDK environment variables,
-and kills the process in `afterAll`.
+It calls dynoxide's `start()` with `vitest-dynoxide.schemas.json`,
+which runs the server on a port the OS assigns and waits until it is ready.
+The setup file exposes the server's IPv4 endpoint through the AWS SDK environment variables
+and stops the server in `afterAll`.
+The server also exits on its own if the Vitest worker is killed before `afterAll` runs.
 Because the schema is scaffolded fresh into an in-memory database each time,
 test files never share state.
 
