@@ -1,5 +1,15 @@
 # vitest-dynoxide
 
+## 2.1.0
+
+### Minor Changes
+
+- Start `dynoxide` with its programmatic `start()` API ([#15](https://github.com/seek-oss/vitest-dynoxide/pull/15))
+
+  The setup file no longer spawns the binary and parses its log output. A Vitest worker that is killed outright no longer leaves a `dynoxide` process running.
+
+  The setup file now also sets `AWS_ENDPOINT_URL_DYNAMODB_STREAMS` so DynamoDB Streams clients reach the local instance.
+
 ## 2.0.2
 
 ### Patch Changes
