@@ -16,7 +16,9 @@ export const clearTables = async () => {
       await dynamoClient.send(
         new DeleteTableCommand({ TableName: Table.TableName }),
       );
-      await dynamoClient.send(new CreateTableCommand({ BillingMode: 'PAY_PER_REQUEST', ...Table }));
+      await dynamoClient.send(
+        new CreateTableCommand({ BillingMode: 'PAY_PER_REQUEST', ...Table }),
+      );
     }),
   );
 };
