@@ -160,11 +160,6 @@ The setup file configures the AWS SDK through
 `AWS_ENDPOINT_URL_DYNAMODB`, `AWS_ENDPOINT_URL_DYNAMODB_STREAMS`, `AWS_REGION`, and local credentials.
 It also exposes `DYNAMODB_ENDPOINT` for code that needs the URL directly.
 
-It sets `AWS_IGNORE_CONFIGURED_ENDPOINT_URLS` to `false`
-so a `true` in your shell or shared AWS config can't send requests to AWS,
-and removes `AWS_SESSION_TOKEN` so a real session token isn't sent alongside the local credentials.
-Both apply to every AWS client in the test file.
-
 Do not pass `endpoint` to the client in tests.
 An explicit `endpoint` overrides `AWS_ENDPOINT_URL_DYNAMODB`,
 so `vitest-dynoxide` cannot redirect your requests to its dynoxide instance.
